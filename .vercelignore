@@ -1,0 +1,15 @@
+# Only the React app in web/ is built. Keep the Python/training files out of the deployment.
+# (Patterns are anchored with a leading slash so they do not match web/src.)
+/*.py
+/tests/
+/reports/
+/data/
+/docs/
+/config/
+/templates/
+/tools/
+/src/
+/build/
+/public/
+/requirements.txt
+.cache/

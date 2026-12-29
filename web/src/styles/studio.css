@@ -1,0 +1,22 @@
+/* Final design layer: loaded last. */
+body { background: var(--bg); color: var(--ink); }
+h1, h2, h3 { font-family: var(--font-display); letter-spacing: -0.015em; }
+.hero { background: var(--bg); }
+.hero::before, .hero::after, .hero-visual::before, .nav-inner::after { display: none; }
+.hero-copy h1 { font-size: clamp(2.5rem, 5.6vw, 4.6rem); line-height: 1.04; font-weight: 500; color: var(--ink); }
+.eyebrow { display: none; }
+.btn { border-radius: 999px; }
+.btn-primary { background: var(--primary); color: rgba(21,26,45,1); border-color: var(--primary); }
+.btn-primary:hover { background: var(--primary-hover); color: rgba(21,26,45,1); }
+.btn-secondary { background: var(--surface); color: var(--ink); border-color: var(--line-strong); }
+.nav-inner.container { border-radius: 999px; }
+.nav-inner::before { background: rgba(255,255,255,.88); }
+/* measuring tape: the one signature detail */
+.hero { position: relative; }
+.hero .hero-grid::after { content: ""; grid-column: 1 / -1; height: 26px; border-radius: 4px; background:
+  repeating-linear-gradient(90deg, rgba(255,255,255,1) 0 1px, transparent 1px 50px) bottom / 100% 14px no-repeat,
+  repeating-linear-gradient(90deg, rgba(255,255,255,1) 0 1px, transparent 1px 10px) bottom / 100% 7px no-repeat,
+  var(--accent); }
+.btn-primary, .btn-primary:hover, a.btn-primary, .btn-primary svg { color: #fff !important; }
+.brand-name span { color: var(--primary) !important; }
+.hero-copy h1 { letter-spacing: -0.02em !important; }

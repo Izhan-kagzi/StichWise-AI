@@ -1,0 +1,27 @@
+﻿# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+*.egg-info/
+
+# Training scratch files
+model.new.json
+*.json.tmp
+reports/data_quality_*.json
+
+# Private tailoring records
+real_*.csv
+data/real/
+
+# Node and generated frontend output
+node_modules/
+dist/
+build/
+*.log
+.DS_Store
+.vscode/
+.idea/
+.cache/

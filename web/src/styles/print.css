@@ -1,0 +1,15 @@
+/* Print and Save as PDF in the site theme. */
+.print-only { display: none; }
+@page { size: A4; margin: 12mm; background: #1E1E1C; }
+@media print {
+  *, *::before, *::after { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; animation: none !important; transition: none !important; box-shadow: none !important; backdrop-filter: none !important; }
+  html, body { background: #1E1E1C !important; color: #F3EEE3; font-size: 10pt; }
+  .no-print, .nav, .footer, .toast-wrap, .skip-link, .stepper, .page-head, .calc-side, .drawer, button, .actions { display: none !important; }
+  .print-only { display: flex !important; justify-content: space-between; border-bottom: 2px solid #2F6BFF; padding-bottom: 8px; margin-bottom: 16px; color: #D8CBB3; }
+  .calc, .container, main, section { width: 100% !important; max-width: none !important; min-height: 0 !important; padding: 0 !important; margin: 0 !important; }
+  .calc-layout, .step-body { display: block !important; }
+  .step-body > * { margin-bottom: 12px; }
+  .res, .step-card, .total { position: static !important; overflow: visible !important; }
+  .res-head, .bd-row, .list-row, .kv, .how-box { break-inside: avoid; }
+  h1, h2, h3 { break-after: avoid; }
+}

@@ -1,0 +1,51 @@
+{
+  "_about": "Extra fabric rules of thumb supplied by the tailor, in meters (low, high). They are NOT learned by the model and are unverified. The 'rule' decides which value is used: low, mid or high. Items are only listed where the model does not already see the information (length, sleeve, cut and kurta options are model inputs and are not repeated here).",
+  "rule": "mid",
+  "contingency_m": [0.10, 0.20],
+  "garments": {
+    "shirt": [
+      {"key": "checks", "label": "Checks or stripes", "category": "pattern", "low": 0.25, "high": 0.50, "note": "pattern matching"},
+      {"key": "special", "label": "Pleats, pockets or other design details", "category": "design", "low": 0.25, "high": 0.50}
+    ],
+    "pant": [
+      {"key": "checks", "label": "Checks or stripes", "category": "pattern", "low": 0.25, "high": 0.50, "note": "pattern matching"},
+      {"key": "pleats", "label": "Pleats or special designs (cuffs, etc.)", "category": "design", "low": 0.25, "high": 0.50},
+      {"key": "turnup", "label": "Turn-up (folded hem)", "category": "design", "low": 0.10, "high": 0.20},
+      {"key": "wide", "label": "Loose-fit or wide-leg", "category": "design", "low": 0.25, "high": 0.50, "hide_if": {"cut": "bell"}, "note": "not offered for bell bottom, which the model already knows"}
+    ],
+    "blazer": [
+      {"key": "checks", "label": "Checks or stripes", "category": "pattern", "low": 0.25, "high": 0.50, "note": "matching across fronts, pockets and sleeves"},
+      {"key": "velvet", "label": "Velvet or directional fabric", "category": "pattern", "low": 0.25, "high": 0.50, "note": "nap and cutting direction"},
+      {"key": "double", "label": "Double-breasted", "category": "design", "low": 0.25, "high": 0.50, "note": "overlapping front panels"},
+      {"key": "pockets", "label": "Special design or extra pockets", "category": "design", "low": 0.20, "high": 0.30, "note": "flaps, decorative panels"}
+    ],
+    "salwaar": [
+      {"key": "straight", "label": "Straight salwar", "category": "design", "low": 0.25, "high": 0.25, "group": "salwar_design"},
+      {"key": "loose", "label": "Regular loose salwar", "category": "design", "low": 0.25, "high": 0.50, "group": "salwar_design"},
+      {"key": "patiala", "label": "Patiala salwar", "category": "design", "low": 0.75, "high": 1.00, "group": "salwar_design", "note": "deep pleats, loose fit"},
+      {"key": "dhoti", "label": "Dhoti salwar", "category": "design", "low": 0.50, "high": 0.75, "group": "salwar_design"},
+      {"key": "heavy_pleats", "label": "Heavy pleated salwar", "category": "design", "low": 0.50, "high": 0.75, "group": "salwar_design"},
+      {"key": "gathers", "label": "Extra pleats or gathers", "category": "design", "low": 0.25, "high": 0.50, "excludes": ["patiala", "heavy_pleats"], "note": "not combined with Patiala or heavy pleats"},
+      {"key": "cuffs", "label": "Cuffs or decorative borders", "category": "design", "low": 0.10, "high": 0.20},
+      {"key": "checks", "label": "Checks or stripes", "category": "pattern", "low": 0.25, "high": 0.50, "note": "pattern matching"}
+    ],
+    "indowestern": [
+      {"key": "layered", "label": "Layered design", "category": "design", "low": 0.20, "high": 0.40},
+      {"key": "asym", "label": "Asymmetric panels", "category": "design", "low": 0.20, "high": 0.40},
+      {"key": "decor", "label": "Extra decorative work", "category": "design", "low": 0.10, "high": 0.30},
+      {"key": "checks", "label": "Checks or stripes", "category": "pattern", "low": 0.15, "high": 0.30},
+      {"key": "velvet", "label": "Velvet or directional fabric", "category": "pattern", "low": 0.20, "high": 0.50},
+      {"key": "lining", "label": "Lining (jacket)", "category": "lining", "low": 0.30, "high": 0.50}
+    ],
+    "jodhpuri": [
+      {"key": "checks", "label": "Checks or stripes", "category": "pattern", "low": 0.25, "high": 0.50, "note": "pattern matching"},
+      {"key": "directional", "label": "Directional or heavy textured fabric", "category": "pattern", "low": 0.10, "high": 0.30},
+      {"key": "pockets", "label": "Patch or extra pockets", "category": "design", "low": 0.05, "high": 0.15},
+      {"key": "buttons", "label": "Decorative buttons or piping", "category": "design", "low": 0.05, "high": 0.15},
+      {"key": "collar", "label": "Special collar design", "category": "design", "low": 0.05, "high": 0.20},
+      {"key": "asym", "label": "Asymmetric design", "category": "design", "low": 0.10, "high": 0.25},
+      {"key": "embroidery", "label": "Heavy embroidery or special panels", "category": "design", "low": 0.25, "high": 0.50},
+      {"key": "lining", "label": "Additional lining", "category": "lining", "low": 0.10, "high": 0.20}
+    ]
+  }
+}

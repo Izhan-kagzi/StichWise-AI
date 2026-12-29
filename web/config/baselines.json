@@ -1,0 +1,14 @@
+{
+  "_about": "Tailor-provided starting values at 58 inch cloth width. Edit only after verifying new real tailoring records. Training never changes this file.",
+  "reference_width_in": 58,
+  "provisional_width_rule": "baseline * 58 / width   (a rough approximation, not a validated tailoring formula; never applied to chart rows that already have a width)",
+  "garments": {
+    "pant":        {"meters": 1.20, "scope": "Normal pant, regular fit", "source": "tailor-provided baseline", "verified": false},
+    "shirt":       {"meters": 1.60, "scope": "Full-sleeve shirt", "source": "tailor-provided baseline", "verified": false},
+    "kurta":       {"meters": 2.00, "scope": "Normal kurta", "source": "tailor-provided baseline", "verified": false},
+    "blazer":      {"meters": 2.00, "scope": "Normal blazer", "source": "tailor-provided baseline", "verified": false},
+    "indowestern": {"meters": 2.00, "scope": "Coat/jacket only (assumed; trousers are a separate pant). Scope NOT confirmed by the tailor.", "source": "tailor-provided baseline", "verified": false},
+    "jodhpuri":    {"meters": null, "scope": "No tailor baseline supplied", "source": null, "verified": false},
+    "salwaar":     {"meters": null, "scope": "No tailor baseline supplied; do not reuse the pant baseline", "source": null, "verified": false}
+  }
+}

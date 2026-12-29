@@ -1,0 +1,11 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": "vite",
+<<<<<<< HEAD
+=======
+  "installCommand": "npm --prefix web install",
+  "buildCommand": "npm --prefix web run build",
+  "outputDirectory": "web/dist",
+>>>>>>> b0e89e03e734851a1059cea255b58601ffe506af
+  "rewrites": [{ "source": "/(.*)", "destination": "/index.html" }]
+}

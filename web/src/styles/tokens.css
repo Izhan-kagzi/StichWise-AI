@@ -1,0 +1,25 @@
+/* StitchWise palette: porcelain, indigo ink and measuring-tape yellow. */
+:root {
+  --primary-text:#5B1E4E;
+  --font-display:"Manrope",system-ui,sans-serif;
+  --font-body:"Manrope",system-ui,sans-serif;
+  --display-weight:800;
+  --bg:#F7F6F8; --bg-soft:#EFEDF1; --surface:#FFFFFF; --surface-2:#F3F1F5;
+  --ink:#17131A; --ink-2:#3B343F; --muted:#6A6270;
+  --line:rgba(23,19,26,.09); --line-strong:rgba(23,19,26,.18);
+  --primary:#5B1E4E; --primary-hover:#45153B; --primary-ink:#FFFFFF; --primary-soft:#F4E7F0;
+  --accent:#E9A23B; --accent-ink:#5B1E4E; --accent-soft:#FCF0DC; --on-accent:#151A2D;
+  --success:#1D7A4C; --danger:#B93A32; --danger-soft:#FCEBE9; --warn-bg:#FDF3D1; --warn-ink:#6B4E00;
+  --radius-sm:8px; --radius:12px; --radius-lg:22px;
+  --shadow-sm:0 2px 8px rgba(23,29,58,.06);
+  --shadow:0 18px 40px -24px rgba(23,29,58,.25);
+  --shadow-lg:0 34px 70px -34px rgba(23,29,58,.32);
+  --focus:#5B1E4E;
+  --panel-bg:#2A0F25; --panel-ink:#FFFFFF; --panel-muted:#C3C8E4; --panel-line:rgba(255,255,255,.16); --panel-chip:rgba(255,255,255,.09);
+  --stitch:repeating-linear-gradient(90deg,var(--accent) 0 9px,transparent 9px 15px);
+  --logo-bg:#5B1E4E; --logo-accent:#E9A23B;
+  --art-ground:#F4E7F0; --art-card:#FFFFFF; --art-line:#B9C0E0; --art-ink:#151A2D; --art-accent:#5B1E4E; --art-on-accent:#FFFFFF; --art-fabric:#E9A23B; --art-fabric-2:#D9A712;
+  --tone-0:#F6E2C2; --tone-1:#E9D5E4; --tone-2:#E8E5EC; --tone-3:#D6DFD8; --tone-ink:#151A2D;
+  --container:1200px; --gutter:clamp(16px,4vw,32px);
+  color-scheme:light;
+}

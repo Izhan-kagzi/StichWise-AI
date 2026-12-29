@@ -1,0 +1,21 @@
+{
+  "_about": "Measurement validation ranges, all in INCHES. 'min'/'max' are hard limits: a value outside them is rejected as impossible. 'typ_min'/'typ_max' are the typical adult range: a value outside them but inside the hard limits is accepted after the person confirms it, so uncommon body shapes are never rejected. Edit this file and run `python build_all.py` (or train_model.py + build.py) to apply changes to both the training-data checks and the web app.",
+  "fields": {
+    "collar":    {"label": "Collar",           "min": 11, "max": 24, "typ_min": 13,   "typ_max": 19.5, "hint": "Shirt collar size, usually neck + ½–1 in"},
+    "neck":      {"label": "Neck",             "min": 10, "max": 24, "typ_min": 12.5, "typ_max": 19,   "hint": "Around the base of the neck"},
+    "shoulder":  {"label": "Shoulder",         "min": 12, "max": 26, "typ_min": 15,   "typ_max": 21,   "hint": "Across the back, tip to tip"},
+    "bicep":     {"label": "Bicep",            "min": 7,  "max": 24, "typ_min": 9.5,  "typ_max": 17,   "hint": "Around the fullest part of the upper arm"},
+    "arm":       {"label": "Sleeve length",    "min": 15, "max": 36, "typ_min": 21,   "typ_max": 28,   "hint": "Full arm, shoulder tip to wrist"},
+    "chest":     {"label": "Chest",            "min": 24, "max": 66, "typ_min": 32,   "typ_max": 52,   "hint": "Around the fullest part, under the arms"},
+    "stomach":   {"label": "Stomach",          "min": 22, "max": 70, "typ_min": 28,   "typ_max": 54,   "hint": "Around the belly at its fullest"},
+    "waist":     {"label": "Waist",            "min": 22, "max": 66, "typ_min": 26,   "typ_max": 48,   "hint": "Around the natural waist"},
+    "hips":      {"label": "Hips",             "min": 28, "max": 70, "typ_min": 33,   "typ_max": 54,   "hint": "Around the fullest part of the seat"},
+    "thigh":     {"label": "Thigh",            "min": 12, "max": 40, "typ_min": 18,   "typ_max": 32,   "hint": "Around the top of the thigh"},
+    "knee":      {"label": "Knee",             "min": 9,  "max": 28, "typ_min": 12,   "typ_max": 21,   "hint": "Around the knee"},
+    "hem":       {"label": "Pant hem opening", "min": 7,  "max": 30, "typ_min": 8.5,  "typ_max": 24,   "hint": "Hem circumference at the bottom of the leg"},
+    "jhola":     {"label": "Jhola",            "min": 6,  "max": 22, "typ_min": 9,    "typ_max": 14.5, "hint": "Crotch depth, from the waist down to the crotch"},
+    "sleeve_len": {"label": "Half-sleeve length", "min": 4, "max": 20, "typ_min": 7,   "typ_max": 13,   "hint": "Finished length of a half sleeve"},
+    "fabric_width": {"label": "Fabric width",   "min": 24, "max": 70, "typ_min": 30,   "typ_max": 64,   "hint": "Width of the cloth, selvedge to selvedge"},
+    "height":    {"label": "Height",           "min": 48, "max": 84, "typ_min": 55,   "typ_max": 78,   "hint": "Standing height"}
+  }
+}

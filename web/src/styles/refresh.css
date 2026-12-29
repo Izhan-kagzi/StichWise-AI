@@ -1,0 +1,126 @@
+/* Design refresh (v4.1). Loaded after the other sheets so the original files stay readable.
+   Grotesque headings and figures instead of a hairline serif, sentence-case labels, deep panels
+   on tokens, and one signature device: a dashed "stitch" line where cloth is measured. */
+
+/* ---------- typography ---------- */
+h1, h2 { font-weight: var(--display-weight); letter-spacing: -0.028em; line-height: 1.04; font-optical-sizing: auto; }
+h1 { font-size: clamp(2.3rem, 5.4vw, 3.9rem); }
+h2 { font-size: clamp(1.7rem, 3.4vw, 2.4rem); }
+h3, h4 { letter-spacing: -0.01em; }
+.step-card h3, .opt-block h3, .est strong, .fabric .fn, .res-head h3, .res-buy strong, .bd-row.total strong,
+.opt strong, .list-row strong, .kv strong, .outfit-card-body h3, .mini-card h3, .split-card h3, .steps4-n, .avatar {
+  font-weight: var(--display-weight); letter-spacing: -0.02em;
+}
+.res-buy strong, .list-row strong, .kv strong, .opt strong, .bd-row.total strong { font-variant-numeric: tabular-nums; }
+.step-card h3, .opt-block h3, .outfit-card-body h3, .mini-card h3, .split-card h3 { font-size: 1.35rem; }
+.hero h1 em { font-style: normal; color: inherit; }
+
+/* Labels in sentence case: quieter, easier to read */
+.eyebrow { text-transform: none; letter-spacing: 0; font-size: 0.9rem; font-weight: 600; color: var(--primary-text); }
+.eyebrow::before { content: ""; width: 18px; height: 2px; background: var(--stitch); }
+.tag, .res-buy span, .kv span, .facts dt, .table th, .mcard-body dt, .footer-col h2 {
+  text-transform: none; letter-spacing: 0;
+}
+.tag { font-size: 0.75rem; font-weight: 600; }
+.footer-col h2 { font-size: 0.92rem; color: var(--ink); }
+
+/* ---------- navbar: brand never collides with the links ---------- */
+.brand { flex: none; }
+.brand-name { font-size: 1.35rem; font-weight: 700; letter-spacing: -0.03em; }
+.brand-name em { font-style: normal; font-weight: 500; color: var(--primary-text); }
+.nav-link { padding: 0 12px; font-weight: 600; }
+.nav-link.active { background: transparent; color: var(--primary-text); box-shadow: inset 0 -2px 0 var(--primary); border-radius: 0; }
+
+/* ---------- surfaces ---------- */
+.btn { border-radius: 10px; letter-spacing: -0.005em; }
+.btn-sm { border-radius: 8px; }
+.hero::before { opacity: 0.35; }
+
+/* ---------- deep panels on tokens (were hard-coded navy) ---------- */
+.total, .cta-band { background: var(--panel-bg); color: var(--panel-ink); }
+.total .res-head h3, .cta-band h2 { color: var(--panel-ink); }
+.total .res-head p, .total .res-sub, .cta-band p, .kv span { color: var(--panel-muted); }
+.list { border-top-color: var(--panel-line); }
+.list-row { border-bottom-color: var(--panel-line); }
+.kv > div { background: var(--panel-chip); border-radius: var(--radius); }
+.kv .hi { background: var(--accent); }
+.kv .hi span { color: var(--on-accent); opacity: 0.8; }
+.kv .hi strong { color: var(--on-accent); }
+
+/* ---------- the stitch: where cloth is measured ---------- */
+.total::after, .cta-band::after { height: 2px; background: var(--stitch); }
+.stepper-item:not(:last-child) button::after { height: 2px; background: repeating-linear-gradient(90deg, var(--line-strong) 0 6px, transparent 6px 11px); }
+.stepper-item.done:not(:last-child) button::after { background: var(--stitch); }
+.stepper-dot { border-radius: 12px; }
+
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; animation: none !important; } }
+
+/* ---------- navbar v2: desktop links + mega menus, left drawer below 1100px ---------- */
+.nav-inner { position: relative; justify-content: flex-start; gap: 10px; }
+.nav-burger { display: inline-grid; margin-left: -8px; }
+.nav-links { display: none; margin-left: 18px; }
+.nav-actions { margin-left: auto; }
+.nav-cta { display: none; }
+@media (min-width: 1100px) {
+  .nav-burger { display: none; }
+  .nav-links { display: flex; }
+  .nav-cta { display: inline-flex; }
+}
+@media (min-width: 640px) and (max-width: 1099px) { .nav-cta { display: inline-flex; } }
+.nav-drop { position: static; }
+.mega { position: absolute; left: var(--gutter); right: var(--gutter); top: calc(100% - 6px); z-index: 60; background: var(--surface);
+  border: 1px solid var(--line); border-radius: var(--radius-lg); box-shadow: var(--shadow-lg); padding: 22px 22px 8px; }
+@media (prefers-reduced-motion: no-preference) { .mega { animation: pop 0.16s ease both; } }
+.mega-grid { display: grid; gap: 14px; }
+.mega-outfits { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.mega-about { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.mega-card { display: grid; gap: 2px; text-decoration: none; color: var(--ink); padding: 8px; border-radius: var(--radius); }
+.mega-card:hover { background: var(--surface-2); color: var(--ink); }
+.mega-card strong { margin-top: 8px; font-size: 0.98rem; }
+.mega-card small { color: var(--muted); font-size: 0.82rem; }
+.mega-img { display: grid; place-items: center; height: 120px; border-radius: var(--radius); background: var(--tone-0); overflow: hidden; color: var(--tone-ink); }
+.mega-img svg { width: 100%; height: 100%; }
+.mega-about .mega-img { height: 104px; border: 1.5px dashed color-mix(in srgb, var(--tone-ink) 22%, transparent); }
+.mega-about .mega-img svg { width: 44px; height: 44px; }
+.tone-0 { background: var(--tone-0); } .tone-1 { background: var(--tone-1); } .tone-2 { background: var(--tone-2); } .tone-3 { background: var(--tone-3); }
+.mega-foot { display: flex; align-items: center; justify-content: space-between; margin: 10px -22px 0; padding: 14px 22px; border-top: 1px solid var(--line);
+  font-weight: 700; font-size: 0.92rem; text-decoration: none; border-radius: 0 0 var(--radius-lg) var(--radius-lg); }
+.mega-foot:hover { background: var(--primary-soft); }
+
+.drawer-backdrop { position: fixed; inset: 0; z-index: 90; background: rgba(244,245,248,0.5); opacity: 0; visibility: hidden; transition: opacity 0.25s, visibility 0.25s; }
+.drawer-backdrop.show { opacity: 1; visibility: visible; }
+.drawer { position: fixed; z-index: 100; top: 0; bottom: 0; left: 0; width: min(88vw, 380px); background: var(--bg); display: flex; flex-direction: column;
+  transform: translateX(-102%); transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.28s; visibility: hidden;
+  box-shadow: var(--shadow-lg); padding-top: env(safe-area-inset-top); padding-bottom: env(safe-area-inset-bottom); }
+.drawer.show { transform: none; visibility: visible; }
+@media (min-width: 1100px) { .drawer, .drawer-backdrop { display: none; } }
+.drawer-head { display: flex; align-items: center; justify-content: space-between; padding: 14px 16px; border-bottom: 1px solid var(--line); }
+.drawer-nav { flex: 1; overflow-y: auto; padding: 6px 16px 16px; display: flex; flex-direction: column; }
+.drawer-cta { margin: 12px 16px 18px; width: auto; }
+.m-link.active, .m-link[aria-current="page"] { color: var(--primary-text); }
+.m-tiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; padding: 12px 0; border-bottom: 1px solid var(--line); }
+.m-tile { display: grid; gap: 6px; text-decoration: none; color: var(--ink); font-weight: 600; font-size: 0.88rem; }
+.m-tile .mega-img { height: 84px; }
+.m-ico { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 10px; color: var(--tone-ink); flex: none; }
+
+/* ---------- customer care ---------- */
+.care-grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); margin-bottom: 28px; }
+.care-card { display: grid; gap: 4px; align-content: start; padding: 22px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-lg);
+  text-decoration: none; color: var(--ink); box-shadow: var(--shadow-sm); transition: border-color 0.15s, transform 0.15s; }
+.care-card:hover { border-color: var(--primary); transform: translateY(-2px); color: var(--ink); }
+.care-card small { color: var(--muted); } .care-card strong { font-family: var(--font-display); font-size: 1.2rem; }
+.care-card p { color: var(--ink-2); font-size: 0.92rem; }
+.care-ico { display: grid; place-items: center; width: 46px; height: 46px; border-radius: 12px; background: var(--primary-soft); color: var(--primary-text); margin-bottom: 8px; }
+
+/* ---------- desktop polish ---------- */
+@media (min-width: 1100px) {
+  :root { --container: 1280px; }
+  .hero { padding-block: 72px 88px; }
+  .hero-grid { grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr); gap: 72px; }
+  .hero h1 { font-size: 4.1rem; }
+  .outfit-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 22px; }
+}
+@media (min-width: 640px) and (max-width: 1099px) {
+  .outfit-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .mega-outfits { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
