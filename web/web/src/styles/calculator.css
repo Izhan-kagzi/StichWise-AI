@@ -1515,3 +1515,8 @@
     scroll-behavior: auto !important;
   }
 }
+/* Shopping list: light text on the dark panel */
+section.res.total { background: #2A0F25 !important; }
+section.res.total :is(h3, strong) { color: #FFFFFF !important; }
+section.res.total :is(p, span, small) { color: #E4D5E0 !important; }
+section.res.total .kv > div { background: rgba(255,255,255,.09) !important; }
