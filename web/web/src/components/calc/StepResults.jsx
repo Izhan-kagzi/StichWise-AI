@@ -87,7 +87,7 @@ export default function StepResults({ state, a, act, onAgain, onReset }) {
       </div>
 
       {any && (
-        <section className="res total">
+        <section className="res shopping">
           <header className="res-head">
             <div><h3>Shopping list</h3><p>{rep.items.length === 2 ? "Two separate cloths, so these are two purchases. Each garment is counted once." : "One cloth to buy."}</p></div>
           </header>
