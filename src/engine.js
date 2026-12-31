@@ -75,7 +75,11 @@
   function featureRow(model, kind, rec) {
     var g = model[kind], style = rec.style, opts = styleInfo(kind, style).options;
     return g.features.map(function (f) {
-      if (f.indexOf("style_") === 0) return f.slice(6) === style ? 1 : 0;
+      if (f.indexOf("style_") === 0) {
+        // Shackets use the trained jacket/blazer fit profile until we have enough
+        // shacket orders to train a dedicated category.
+        return f.slice(6) === style || (style === "shacket" && f.slice(6) === "blazer") ? 1 : 0;
+      }
       if (f === "suiting") return rec.fabric === "suiting" ? 1 : 0;
       if (f.indexOf("opt_") === 0) {
         var name = Object.keys(SCHEMA.options).filter(function (o) { return f.indexOf("opt_" + o + "_") === 0; })

@@ -43,7 +43,7 @@ OPTIONS = {
 # length: allowed finished length range (in). ratio: typical length / height.
 GARMENTS = {
     "upper": {
-        "order": ["shirt", "kurta", "sherwani", "blazer", "indowestern", "jodhpuri"],
+        "order": ["shirt", "kurta", "sherwani", "blazer", "shacket", "indowestern", "jodhpuri"],
         "styles": {
             "shirt": {"label": "Shirt", "sub": "Half or full sleeve", "noun": "shirt", "fabric": "shirting",
                       "len": [20, 42], "ratio": 0.43, "options": ["sleeve", "collar_type"]},
@@ -53,6 +53,8 @@ GARMENTS = {
                          "len": [34, 60], "ratio": 0.68, "options": []},
             "blazer": {"label": "Blazer", "sub": "Tailored jacket", "noun": "blazer", "fabric": "suiting",
                        "len": [22, 38], "ratio": 0.42, "options": []},
+            "shacket": {"label": "Shacket", "sub": "Shirt-jacket layer", "noun": "shacket", "fabric": "suiting",
+                        "len": [22, 42], "ratio": 0.46, "options": []},
             "indowestern": {"label": "Indo-western", "sub": "Jacket with kurta cut", "noun": "indo-western",
                             "fabric": "suiting", "len": [26, 56], "ratio": 0.56, "options": []},
             "jodhpuri": {"label": "Jodhpuri", "sub": "Mandarin-collar jacket", "noun": "Jodhpuri jacket",

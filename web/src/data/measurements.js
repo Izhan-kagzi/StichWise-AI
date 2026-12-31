@@ -12,7 +12,7 @@ export const M = {
   bicep: { label: "Bicep", group: "upper", where: "Around the fullest part of the upper arm.",
     how: "Keep the arm relaxed and hanging down. Wrap the tape level around the thickest part, snug but not pressing.",
     unit: "Inches or cm.", mistake: "Flexing the muscle, or measuring at an angle." },
-  arm: { label: "Sleeve length", group: "upper", where: "From the tip of the shoulder, down the outside of the arm, to the wrist bone.",
+  arm: { label: "Arm length", group: "upper", where: "From the tip of the shoulder, down the outside of the arm, to the wrist bone.",
     how: "Keep the arm slightly bent, as you would hold it naturally. Start at the shoulder point and follow the arm to the wrist.",
     unit: "Inches or cm. Typical range is about 21 to 28 in.", mistake: "Starting at the neck, or measuring with a stiff, straight arm." },
   chest: { label: "Chest", group: "upper", where: "Around the fullest part of the chest, under the arms and across the shoulder blades.",
@@ -69,6 +69,8 @@ export const GARMENT_NOTES = {
     "Pick the collar (proper or Chinese stand patti) and the daman (normal or round) in the calculator. They are part of the estimate, so they are not extra items."],
   jodhpuri: ["Jacket length is measured from the top of the shoulder to the hem, so it covers the hips.",
     "Chest, stomach and shoulder matter most for a close-fitting jacket. Mention any lining or matched pattern as an optional extra in the calculator."],
+  shacket: ["Measure shacket length from the shoulder to the hem. Its estimate follows the trained jacket fit profile.",
+    "Add a separate lower garment if you also need trousers or pajama fabric."],
   indowestern: ["Jacket length is measured from the shoulder to the hem. Indo-Western jackets are often cut longer than a blazer, so use the length your tailor has planned.",
     "The estimate is for the jacket only. Add a pant in the calculator for the trousers."],
 };
