@@ -20,7 +20,7 @@ head = ('<!doctype html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n'
         '<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">\n'
         '<meta name="theme-color" content="#174B3C">\n'
         '<meta name="description" content="StitchWise AI estimates how many meters of cloth a garment needs.">\n'
-        '<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%278%27 fill=%27%230B1B3A%27/%3E%3Cpath d=%27M7 22 L22 7 L26 11 L11 26 Z%27 fill=%27%23C9A24A%27/%3E%3C/svg%3E">\n')
+        '<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%278%27 fill=%27%23174B3C%27/%3E%3Cpath d=%27M7 22 L22 7 L26 11 L11 26 Z%27 fill=%27%23E6A83B%27/%3E%3C/svg%3E">\n')
 out = root / "public/index.html"
 cut = t.index('<div class="app">')
 out.write_text(head + t[:cut] + "</head>\n<body>\n" + t[cut:] + "\n</body>\n</html>\n")
