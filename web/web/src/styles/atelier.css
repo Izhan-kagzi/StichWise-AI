@@ -56,7 +56,15 @@
   --tone-ink: #172923;
   --container: 1320px;
   color-scheme: light;
+  scrollbar-color: var(--primary) var(--bg-soft);
+  scrollbar-width: thin;
 }
+
+*::-webkit-scrollbar { width: 12px; height: 12px; }
+*::-webkit-scrollbar-track { background: var(--bg-soft); }
+*::-webkit-scrollbar-thumb { border: 3px solid var(--bg-soft); border-radius: 999px; background: #34745d; }
+*::-webkit-scrollbar-thumb:hover { background: var(--accent); }
+*::-webkit-scrollbar-corner { background: var(--bg-soft); }
 
 body {
   background-color: var(--bg);
