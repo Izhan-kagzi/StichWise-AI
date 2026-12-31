@@ -1,10 +1,10 @@
-import { useMemo, useState } from "react";
+import { useMemo, useRef, useState } from "react";
 import { PageHeader, Section, outfitFacts } from "../components/ui.jsx";
 import Media from "../components/Media.jsx";
 import Icon from "../components/Icon.jsx";
 import { usePageTitle } from "../router.jsx";
 import { useAuth } from "../lib/auth.js";
-import { useMedia, putMedia, deleteMedia } from "../lib/media.js";
+import { useMedia, putMedia, saveCover, deleteMedia } from "../lib/media.js";
 import { useToast } from "../hooks/useToast.jsx";
 import { OUTFITS, CATEGORIES } from "../data/outfits.js";
 import { E } from "../lib/calc.js";
@@ -27,6 +27,8 @@ export default function Admin() {
   const [editing, setEditing] = useState(false);
   const [slug, setSlug] = useState(outfits[0]?.slug || "");
   const list = useMedia(slug);
+  const lastAt = useRef(0);
+  const nextAt = () => (lastAt.current = Math.max(Date.now(), lastAt.current + 1));
 
   if (user?.role !== "admin") return <Section title="Admins only">Log in with the admin account to manage outfits, measurements and photos.</Section>;
 
@@ -37,14 +39,22 @@ export default function Admin() {
 
   const update = (key, value) => setForm((f) => ({ ...f, [key]: value }));
 
+  function selectOutfit(nextSlug) {
+    setSelectedSlug(nextSlug);
+    setSlug(nextSlug);
+    setEditing(false);
+  }
+
   function startNew() {
     setSelectedSlug("");
+    setSlug("");
     setForm(emptyForm);
     setEditing(true);
   }
 
   function startEdit(outfit) {
     setSelectedSlug(outfit.slug);
+    setSlug(outfit.slug);
     setForm({
       name: outfit.name || "",
       category: outfit.category || CATEGORIES[0],
@@ -108,31 +118,30 @@ export default function Admin() {
     if (file.size > 15 * 1024 * 1024) return toast("Image must be under 15 MB.");
     if (!slug) return toast("Save the outfit before uploading its image.");
     try {
-      await putMedia({
-        id: crypto.randomUUID(), slug, at: 0,
-        name: file.name, type: file.type, blob: file,
-      });
-      toast("Outfit image uploaded.");
-    } catch {
-      toast("Could not save image. Browser storage may be full.");
+      await saveCover(slug, file);
+      toast("Cover image saved for " + (outfits.find((o) => o.slug === slug)?.name || "this outfit") + ".");
+    } catch (e) {
+      toast(e.message || "Could not save image. Browser storage may be full.");
     }
   }
 
   async function saveMedia(file, old) {
     if (!/^(image|video)\//.test(file.type)) return toast("Choose an image or a video.");
     if (file.size > 50e6) return toast("Files must be under 50 MB.");
-    const { url, ...keep } = old || { id: crypto.randomUUID(), slug, at: Date.now() };
+    if (!slug) return toast("Save the outfit before uploading its images.");
+    const { url, ...keep } = old || { id: crypto.randomUUID(), slug, at: nextAt(), cover: false };
     try {
       await putMedia({ ...keep, name: old?.name || file.name, type: file.type, blob: file });
       toast("Saved.");
-    } catch {
-      toast("Could not save. Storage may be full.");
+    } catch (e) {
+      toast(e.message || "Could not save. Storage may be full.");
     }
   }
   const pick = (onFile, accept = "image/*,video/*") => (
-    <input type="file" accept={accept} hidden onChange={(e) => {
-      [...(e.target.files || [])].forEach(onFile);
+    <input type="file" accept={accept} hidden onChange={async (e) => {
+      const files = [...(e.target.files || [])];
       e.target.value = "";
+      for (const f of files) await onFile(f);
     }} />
   );
 
@@ -143,7 +152,7 @@ export default function Admin() {
       <Section title="Outfit management" intro="View and edit the existing outfits, or add a new outfit. Measurement requirements are calculated from the selected garment types.">
         <div className="row-actions" style={{ marginBottom: 20 }}>
           <button type="button" className="btn btn-primary" onClick={startNew}><Icon name="plus" size={16} /> Add new outfit</button>
-          <select aria-label="Select outfit to edit" value={selectedSlug} onChange={(e) => { setSelectedSlug(e.target.value); setEditing(false); }}>
+          <select aria-label="Select outfit to edit" value={selectedSlug} onChange={(e) => selectOutfit(e.target.value)}>
             {outfits.map((o) => <option key={o.slug} value={o.slug}>{o.name}</option>)}
           </select>
           {selected && <button type="button" className="btn btn-secondary" onClick={() => startEdit(selected)}>Edit selected</button>}
@@ -197,26 +206,32 @@ export default function Admin() {
 
       <Section id="outfit-media-manager" title="Outfit images and videos">
         <div className="row-actions">
-          <select aria-label="Choose outfit media" value={slug} onChange={(e) => setSlug(e.target.value)}>{outfits.map((o) => <option key={o.slug} value={o.slug}>{o.name}</option>)}</select>
+          <select aria-label="Choose outfit media" value={slug} onChange={(e) => selectOutfit(e.target.value)}>{outfits.map((o) => <option key={o.slug} value={o.slug}>{o.name}</option>)}</select>
           <label className="btn btn-primary">Add files{pick((f) => saveMedia(f))}</label>
           <label className="btn btn-secondary">Add cover image{pick(uploadCover, "image/*")}</label>
         </div>
-        <p><small>The first uploaded image is used as the outfit card image. Add a cover image after saving a new outfit.</small></p>
+        <p><small>The first uploaded image is used as the outfit card image. Cover images replace the previous cover for the selected outfit. Files are saved in this browser on this device.</small></p>
         <div className="media-grid">{list.map((m) => (
           <figure key={m.id}>
             <Media m={m} controls />
-            <input aria-label="Caption" defaultValue={m.name} onBlur={(e) => {
+            <input aria-label="Caption" defaultValue={m.name} onBlur={async (e) => {
               const { url, ...rest } = m;
               const name = e.target.value.trim();
-              if (name && name !== m.name) putMedia({ ...rest, name });
+              if (!name || name === m.name) return;
+              try { await putMedia({ ...rest, name }); }
+              catch (err) { toast(err.message || "Could not rename file."); }
             }} />
             <div className="row-actions">
               <label className="btn btn-secondary btn-sm">Replace{pick((f) => saveMedia(f, m))}</label>
-              <button type="button" className="btn btn-ghost btn-sm" onClick={() => deleteMedia(m.id)}>Delete</button>
+              <button type="button" className="btn btn-ghost btn-sm" onClick={async () => {
+                try { await deleteMedia(m.id); toast("Deleted."); }
+                catch (err) { toast(err.message || "Could not delete file."); }
+              }}>Delete</button>
             </div>
           </figure>
         ))}</div>
-        {!list.length && <p>No files uploaded for this outfit yet. It will use its illustrated preview.</p>}
+        {!slug ? <p>Save a new outfit before uploading its images.</p>
+          : !list.length && <p>No files uploaded for this outfit yet. It will use its illustrated preview.</p>}
       </Section>
     </>
   );
