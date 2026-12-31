@@ -1,6 +1,7 @@
 import { useMemo, useRef, useState } from "react";
 import Icon from "../Icon.jsx";
 import ResultCard from "./ResultCard.jsx";
+import ClusteringInsights from "./ClusteringInsights.jsx";
 import { Link } from "../../router.jsx";
 import { E, fmtM } from "../../lib/calc.js";
 import { buildReport, reportText } from "../../lib/report.js";
@@ -85,6 +86,8 @@ export default function StepResults({ state, a, act, onAgain, onReset }) {
           return <article key={k} className="res pending"><h3>{E.styleLabel(k, state[k].style)}</h3><p>{why}</p></article>;
         })}
       </div>
+
+      <ClusteringInsights state={state} a={a} onComplete={onAgain} />
 
       {any && (
         <section className="res shopping">

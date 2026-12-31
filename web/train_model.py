@@ -23,6 +23,8 @@ What it does, in order
      exactly what the web app runs.
   7. Writes reports/evaluation.md and, only if every check passes, replaces
      model.json atomically. A failed run never overwrites a working model.
+  8. Fits normalized K-Means measurement and consumption clusters from training
+     customers/orders, exports aggregate centroids, and writes diagnostic plots.
 
 All lengths are inches, all consumption is meters.
 """
@@ -53,6 +55,7 @@ import inference as I
 import schema as S
 import charts as C
 import simulator as sim
+import clustering as U
 
 ROOT = Path(__file__).parent
 MODEL_VERSION = "3.2.0"
@@ -632,12 +635,23 @@ def run_kind(kind, args, rng, report_dir):
     ranges = {f: [float(np.round(np.quantile(X_tr[:, i], 0.001), 2)), float(np.round(np.quantile(X_tr[:, i], 0.999), 2))]
               for i, f in enumerate(names[:n_cont])}
     g.update({"ranges": ranges, "size_kb": 0})
+    cluster_orders = data["synth"]["train"][["style", "meters"]].copy()
+    cluster_orders["kind"] = kind
+    cluster_customers = []
+    if data["real"] is not None and len(data["real"]["train"]):
+        real_orders = data["real"]["train"][["style", "meters"]].copy()
+        real_orders["kind"] = kind
+        cluster_orders = pd.concat([cluster_orders, real_orders], ignore_index=True)
+        present = [f for f in U.MEASUREMENT_FEATURES if f in data["real"]["train"]]
+        if present:
+            cluster_customers.append(data["real"]["train"].groupby("customer_id", sort=False)[present].first().reindex(columns=U.MEASUREMENT_FEATURES))
     result = {"g": g, "family": fam, "selected": best, "cv": cv, "cands": {k: {"about": v["about"], "deployable": v["deployable"]} for k, v in cands.items()},
               "test_synth": test_synth, "test_real": test_real, "val_synth": val_synth, "refs": refs,
               "noise_floor_cm": noise_floor_cm, "monotonic": mono, "parity": parity,
               "counts": {"synth_train": int(len(ys_tr)), "synth_val": int(len(ys_va)), "synth_test": int(len(ys_te)),
                          "real": real_counts, "cv_rows": int(len(sel))},
               "quality": data["quality"], "margins": margins, "chart_check": chart_check, "primary": primary,
+              "clustering_orders": cluster_orders, "clustering_customers": cluster_customers,
               "chart_counts": chart_counts}
     return result
 
@@ -850,6 +864,20 @@ def main():
         "validation": S.load_validation(),
         "recommended_fabric": {s: info["fabric"] for k in ("upper", "lower") for s, info in S.GARMENTS[k]["styles"].items()},
     }
+    synthetic_customers = pd.DataFrame(sim.sample_bodies(args.customers, np.random.default_rng(args.seed + 1009)))
+    real_customer_frames = [frame for r in results.values() for frame in r["clustering_customers"]]
+    if real_customer_frames:
+        real_customers = pd.concat(real_customer_frames).groupby(level=0, sort=False)[U.MEASUREMENT_FEATURES].first().reset_index(drop=True)
+        clustering_customers = pd.concat([synthetic_customers, real_customers], ignore_index=True)
+        measurement_source = "simulated body profiles plus available real training customers"
+    else:
+        clustering_customers = synthetic_customers
+        measurement_source = "simulated body profiles"
+    clustering_orders = pd.concat([r["clustering_orders"] for r in results.values()], ignore_index=True)
+    model["unsupervised"] = U.fit_unsupervised(clustering_customers, clustering_orders, args.seed)
+    model["unsupervised"]["measurement"]["source"] = measurement_source
+    model["unsupervised"]["fabric_consumption"]["source"] = "synthetic training orders plus available real training orders"
+    U.write_cluster_reports(model["unsupervised"], report_dir)
     for kind, r in results.items():
         g = r["g"]
         g["selected"] = r["selected"]
