@@ -1,0 +1,123 @@
+/* Atelier refresh: an evergreen workroom, warm paper and a saffron thread. */
+:root {
+  --primary-text: #174b3c;
+  --font-display: "Bricolage Grotesque", "Avenir Next", system-ui, sans-serif;
+  --font-body: "Figtree", "Avenir Next", system-ui, sans-serif;
+  --display-weight: 700;
+  --bg: #f5f2e9;
+  --bg-soft: #ebe6da;
+  --surface: #fffdf8;
+  --surface-2: #f0ece2;
+  --ink: #172923;
+  --ink-2: #40564b;
+  --muted: #6b7c70;
+  --line: rgba(23, 41, 35, .11);
+  --line-strong: rgba(23, 41, 35, .22);
+  --primary: #174b3c;
+  --primary-hover: #103b2f;
+  --primary-ink: #fffdf8;
+  --primary-soft: #e4eee7;
+  --accent: #e6a83b;
+  --accent-ink: #45300a;
+  --accent-soft: #f8edcf;
+  --on-accent: #172923;
+  --success: #24724f;
+  --danger: #b4443b;
+  --danger-soft: #f9e9e4;
+  --warn-bg: #fbf0d2;
+  --warn-ink: #725015;
+  --radius-sm: 10px;
+  --radius: 16px;
+  --radius-lg: 26px;
+  --shadow-sm: 0 2px 8px rgba(23, 41, 35, .05);
+  --shadow: 0 18px 44px -28px rgba(23, 41, 35, .28);
+  --shadow-lg: 0 30px 70px -36px rgba(23, 41, 35, .38);
+  --focus: #d78e19;
+  --panel-bg: #174b3c;
+  --panel-ink: #fffdf8;
+  --panel-muted: #d4e4d9;
+  --panel-line: rgba(255,255,255,.16);
+  --panel-chip: rgba(255,255,255,.1);
+  --stitch: repeating-linear-gradient(90deg, #e6a83b 0 8px, transparent 8px 14px);
+  --logo-bg: #174b3c;
+  --logo-accent: #e6a83b;
+  --art-ground: #e4eee7;
+  --art-card: #fffdf8;
+  --art-line: #afc2b5;
+  --art-ink: #172923;
+  --art-accent: #174b3c;
+  --art-on-accent: #fffdf8;
+  --art-fabric: #e6a83b;
+  --art-fabric-2: #ca7e28;
+  --tone-0: #f1dfbd;
+  --tone-1: #dce8dc;
+  --tone-2: #e8e1d3;
+  --tone-3: #e8d8d2;
+  --tone-ink: #172923;
+  --container: 1320px;
+  color-scheme: light;
+}
+
+body {
+  background-color: var(--bg);
+  background-image: radial-gradient(ellipse at 80% -18%, rgba(230,168,59,.12), transparent 36%),
+    radial-gradient(ellipse at 5% 20%, rgba(23,75,60,.055), transparent 30%);
+}
+h1, h2 { font-weight: 700; letter-spacing: -.045em; }
+.eyebrow { color: var(--primary); }
+.nav { background: color-mix(in srgb, var(--bg) 90%, transparent); }
+.nav.scrolled, .nav.menu-open { background: color-mix(in srgb, var(--surface) 96%, transparent); }
+.nav-inner { min-height: 82px; }
+.brand-logo, .logo { border-radius: 14px; }
+.nav-link { font-weight: 650; }
+.nav-link.active { box-shadow: inset 0 -2px 0 var(--accent); color: var(--primary); }
+.btn { border-radius: 12px; font-weight: 700; }
+.btn-primary { box-shadow: 0 5px 14px rgba(23,75,60,.15); }
+.btn-accent { background: var(--accent); color: var(--on-accent); }
+.card, .step-card, .outfit-card, .picker, .mini-card, .split-card {
+  background: var(--surface);
+  border-color: var(--line);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+}
+.home { max-width: 1380px; }
+.home-top { gap: 24px; }
+.home-intro {
+  position: relative;
+  overflow: hidden;
+  min-height: 480px;
+  border: 1px solid rgba(255,255,255,.12);
+  background: linear-gradient(145deg, #123d32 0%, #1c5946 72%, #287158 130%);
+  box-shadow: var(--shadow-lg);
+}
+.home-intro::after {
+  content: "";
+  position: absolute;
+  inset: auto -35px -65px auto;
+  width: 240px;
+  height: 240px;
+  border: 1px solid rgba(230,168,59,.5);
+  border-radius: 50%;
+  box-shadow: 0 0 0 18px rgba(230,168,59,.07), 0 0 0 38px rgba(230,168,59,.045);
+  pointer-events: none;
+}
+.home-intro h1 { max-width: 11ch; }
+.home-intro .btn-primary { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+.home-intro p, .home-intro small { color: #d4e4d9; }
+.picker { padding: 28px; }
+.picker-row { padding-block: 16px; }
+.rail { background: var(--surface); border-right-color: var(--line); }
+.rail-link.active { background: var(--primary); }
+.rail-brand { letter-spacing: -.035em; }
+.stepper, .assistant, .result-card { border-radius: var(--radius-lg); }
+.total, .cta-band { background: linear-gradient(135deg, #123d32, #1d5b47); }
+.outfit-card:hover, .care-card:hover, .picker-row:hover { border-color: color-mix(in srgb, var(--primary) 36%, var(--line)); }
+input, select, textarea { accent-color: var(--primary); }
+::selection { background: #d9e8dc; color: var(--ink); }
+@media (max-width: 900px) {
+  .rail { background: color-mix(in srgb, var(--surface) 96%, transparent); backdrop-filter: blur(16px); }
+  .home-intro { min-height: 380px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .card, .step-card, .outfit-card, .care-card, .btn { transition-duration: .22s; }
+}

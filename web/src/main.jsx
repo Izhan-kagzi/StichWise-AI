@@ -11,6 +11,7 @@ import "./styles/print.css";
 import "./styles/loading.css";
 import "./styles/auth-modern.css";
 import "./styles/fresh.css";
+import "./styles/atelier.css";
 
 function StartupLoader() {
   const [visible, setVisible] = useState(true);
