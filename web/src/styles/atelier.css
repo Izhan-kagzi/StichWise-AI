@@ -251,3 +251,82 @@ input, select, textarea { accent-color: var(--primary); }
 @media (prefers-reduced-motion: no-preference) {
   .card, .step-card, .outfit-card, .care-card, .btn { transition-duration: .22s; }
 }
+
+/* ---------- Admin dashboard: dropdowns and form controls ---------- */
+.row-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-block: 16px; }
+
+.row-actions > select,
+.form-grid select {
+  appearance: none;
+  -webkit-appearance: none;
+  min-height: 44px;
+  padding: 0 38px 0 14px;
+  border: 1px solid var(--line-strong);
+  border-radius: 12px;
+  background-color: var(--surface);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23174b3c' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  background-size: 14px 14px;
+  color: var(--ink);
+  font: inherit;
+  font-weight: 600;
+  line-height: 1.3;
+  cursor: pointer;
+  min-width: 0;
+  max-width: 100%;
+  transition: border-color .18s ease, box-shadow .18s ease, background-color .18s ease;
+}
+.row-actions > select { min-width: 220px; }
+.form-grid select { width: 100%; }
+.row-actions > select:hover,
+.form-grid select:hover {
+  border-color: color-mix(in srgb, var(--primary) 45%, var(--line-strong));
+  background-color: var(--surface-2);
+}
+.row-actions > select:focus-visible,
+.form-grid select:focus-visible {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(23, 75, 60, .14);
+}
+.row-actions > select option,
+.form-grid select option { background-color: var(--surface); color: var(--ink); }
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 18px;
+}
+.form-grid label { display: grid; gap: 7px; min-width: 0; color: var(--ink); font-size: .9rem; font-weight: 650; }
+.form-grid label.full { grid-column: 1 / -1; }
+.form-grid input,
+.form-grid textarea {
+  width: 100%;
+  min-height: 44px;
+  padding: 11px 13px;
+  border: 1px solid var(--line-strong);
+  border-radius: 12px;
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+}
+.form-grid textarea { resize: vertical; }
+.media-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 18px; }
+.media-grid figure { display: grid; gap: 8px; margin: 0; }
+.media-grid input {
+  min-height: 44px;
+  padding: 0 14px;
+  border: 1px solid var(--line-strong);
+  border-radius: 12px;
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  min-width: 0;
+}
+@media (max-width: 640px) {
+  .form-grid { grid-template-columns: 1fr; }
+  .form-grid label.full { grid-column: auto; }
+  .row-actions > select { min-width: 0; flex: 1 1 100%; }
+}
